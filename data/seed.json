@@ -1,0 +1,72 @@
+{
+  "household": "Iyer household",
+  "caregiver": "Ananya Iyer",
+  "today": "2026-12-29",
+  "members": [
+    { "id": "m-lakshmi", "name": "Lakshmi Iyer", "relation": "Grandmother", "age": 74, "notes": "Prefers doses after meals." },
+    { "id": "m-ravi", "name": "Ravi Iyer", "relation": "Father", "age": 51, "notes": "Takes evening tablet after dinner." },
+    { "id": "m-ananya", "name": "Ananya Iyer", "relation": "Caregiver", "age": 27, "notes": "Keeps the household list up to date." },
+    { "id": "m-kabir", "name": "Kabir Iyer", "relation": "Son", "age": 9, "notes": "Needs a reminder for the evening syrup." }
+  ],
+  "medicines": [
+    {
+      "id": "med-amlodipine",
+      "memberId": "m-lakshmi",
+      "name": "Amlodipine",
+      "dose": "5 mg tablet",
+      "times": ["08:00", "20:00"],
+      "instructions": "After breakfast and after dinner.",
+      "remaining": 8,
+      "refillBelow": 10
+    },
+    {
+      "id": "med-metformin",
+      "memberId": "m-lakshmi",
+      "name": "Metformin",
+      "dose": "500 mg tablet",
+      "times": ["08:00", "20:00"],
+      "instructions": "With meals.",
+      "remaining": 22,
+      "refillBelow": 10
+    },
+    {
+      "id": "med-atorva",
+      "memberId": "m-ravi",
+      "name": "Atorvastatin",
+      "dose": "10 mg tablet",
+      "times": ["21:00"],
+      "instructions": "Once at night.",
+      "remaining": 14,
+      "refillBelow": 7
+    },
+    {
+      "id": "med-vitd",
+      "memberId": "m-ananya",
+      "name": "Vitamin D3",
+      "dose": "1 capsule",
+      "times": ["09:00"],
+      "instructions": "With breakfast, once a week on the demo list as a daily check.",
+      "remaining": 4,
+      "refillBelow": 5
+    },
+    {
+      "id": "med-syrup",
+      "memberId": "m-kabir",
+      "name": "Cough syrup",
+      "dose": "5 ml",
+      "times": ["19:30"],
+      "instructions": "Shake well. Use the measuring cup.",
+      "remaining": 6,
+      "refillBelow": 3
+    }
+  ],
+  "doses": [
+    { "id": "d1", "medicineId": "med-amlodipine", "memberId": "m-lakshmi", "date": "2026-12-29", "time": "08:00", "status": "taken", "actedAt": "2026-12-29T08:10:00" },
+    { "id": "d2", "medicineId": "med-metformin", "memberId": "m-lakshmi", "date": "2026-12-29", "time": "08:00", "status": "taken", "actedAt": "2026-12-29T08:12:00" },
+    { "id": "d3", "medicineId": "med-vitd", "memberId": "m-ananya", "date": "2026-12-29", "time": "09:00", "status": "overdue", "actedAt": null },
+    { "id": "d4", "medicineId": "med-syrup", "memberId": "m-kabir", "date": "2026-12-29", "time": "19:30", "status": "due", "actedAt": null },
+    { "id": "d5", "medicineId": "med-amlodipine", "memberId": "m-lakshmi", "date": "2026-12-29", "time": "20:00", "status": "due", "actedAt": null },
+    { "id": "d6", "medicineId": "med-metformin", "memberId": "m-lakshmi", "date": "2026-12-29", "time": "20:00", "status": "due", "actedAt": null },
+    { "id": "d7", "medicineId": "med-atorva", "memberId": "m-ravi", "date": "2026-12-29", "time": "21:00", "status": "due", "actedAt": null }
+  ]
+}
