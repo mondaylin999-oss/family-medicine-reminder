@@ -6,16 +6,25 @@ function showBanner(message) {
   banner.textContent = message || "";
 }
 
+function initials(name) {
+  return String(name || "")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
+}
+
 function render() {
   document.getElementById("household-meta").textContent =
     `${home.household} · Caregiver ${home.caregiver} · ${home.today}`;
 
   const counts = home.summary.counts;
   document.getElementById("summary").innerHTML = `
-    <div class="stat"><strong>${counts.overdue}</strong><span>Overdue</span></div>
-    <div class="stat"><strong>${counts.due}</strong><span>Still due</span></div>
-    <div class="stat"><strong>${counts.taken}</strong><span>Taken</span></div>
-    <div class="stat"><strong>${counts.skipped}</strong><span>Skipped</span></div>
+    <div class="stat stat-overdue"><strong>${counts.overdue}</strong><span>Overdue</span></div>
+    <div class="stat stat-due"><strong>${counts.due}</strong><span>Still due</span></div>
+    <div class="stat stat-taken"><strong>${counts.taken}</strong><span>Taken</span></div>
+    <div class="stat stat-skipped"><strong>${counts.skipped}</strong><span>Skipped</span></div>
   `;
 
   document.getElementById("dose-list").innerHTML = home.doses
@@ -26,14 +35,17 @@ function render() {
             <button type="button" data-taken="${dose.id}">Mark taken</button>
             <button type="button" class="skip" data-skip="${dose.id}">Skip</button>
           </div>`
-        : `<span class="meta">${dose.actedAt ? "Updated" : ""}</span>`;
+        : `<span class="closed-note">${dose.actedAt ? "Updated" : ""}</span>`;
       return `
-        <article class="dose" data-dose="${dose.id}">
-          <div class="time">${dose.time}</div>
-          <div>
-            <strong>${dose.memberName}</strong> · ${dose.medicineName} · ${dose.doseLabel}
-            <div class="meta">${dose.instructions}</div>
+        <article class="dose dose-${dose.status}" data-dose="${dose.id}">
+          <div class="time-block">
+            <div class="time">${dose.time}</div>
             <span class="badge ${dose.status}">${dose.status}</span>
+          </div>
+          <div class="dose-body">
+            <p class="dose-who"><strong>${dose.memberName}</strong></p>
+            <p class="dose-med">${dose.medicineName} · ${dose.doseLabel}</p>
+            <div class="meta">${dose.instructions}</div>
           </div>
           ${actions}
         </article>
@@ -45,9 +57,12 @@ function render() {
     .map(
       (member) => `
         <article class="member">
-          <strong>${member.name}</strong>
-          <div class="meta">${member.relation} · age ${member.age}</div>
-          <div class="meta">${member.notes}</div>
+          <div class="avatar" aria-hidden="true">${initials(member.name)}</div>
+          <div>
+            <strong>${member.name}</strong>
+            <div class="meta">${member.relation} · age ${member.age}</div>
+            <div class="meta">${member.notes}</div>
+          </div>
         </article>
       `
     )
@@ -59,13 +74,19 @@ function render() {
         .map(
           (item) => `
             <article class="refill">
-              <strong>${item.name}</strong>
-              <div class="meta">${item.memberName} · ${item.remaining} left</div>
+              <div>
+                <strong>${item.name}</strong>
+                <div class="meta">${item.memberName}</div>
+              </div>
+              <div class="refill-count">
+                <strong>${item.remaining}</strong>
+                <span>left</span>
+              </div>
             </article>
           `
         )
         .join("")
-    : `<p class="meta">No refill alerts right now.</p>`;
+    : `<p class="empty-note">No refill alerts right now.</p>`;
 
   const select = document.getElementById("member-id");
   select.innerHTML = home.members
@@ -91,8 +112,10 @@ async function post(url, body) {
 }
 
 document.getElementById("dose-list").addEventListener("click", async (event) => {
-  const takenId = event.target.getAttribute("data-taken");
-  const skipId = event.target.getAttribute("data-skip");
+  const takenButton = event.target.closest("[data-taken]");
+  const skipButton = event.target.closest("[data-skip]");
+  const takenId = takenButton ? takenButton.getAttribute("data-taken") : null;
+  const skipId = skipButton ? skipButton.getAttribute("data-skip") : null;
   try {
     if (takenId) {
       const result = await post(`/api/doses/${takenId}/taken`);

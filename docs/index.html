@@ -5,58 +5,91 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
     <title>Family Medicine Reminder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#dose-list">Skip to today’s doses</a>
+
     <header class="hero">
-      <p class="eyebrow">HackForTomorrow prototype</p>
-      <h1>Family Medicine Reminder</h1>
-      <p id="household-meta" class="lede">Loading today’s doses…</p>
-      <div id="summary" class="summary"></div>
+      <div class="hero-inner">
+        <div class="hero-top">
+          <p class="eyebrow">HackForTomorrow prototype</p>
+          <p class="demo-chip">GitHub Pages demo</p>
+        </div>
+        <div class="hero-copy">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+          </div>
+          <div>
+            <h1>Family Medicine Reminder</h1>
+            <p id="household-meta" class="lede">Loading today’s doses…</p>
+          </div>
+        </div>
+        <div id="summary" class="summary"></div>
+      </div>
     </header>
 
-    <p id="banner" class="banner" hidden></p>
+    <main class="page">
+      <p id="banner" class="banner" hidden role="status" aria-live="polite"></p>
 
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Today’s doses</h2>
-        <button type="button" id="reset-btn" class="ghost">Reset demo data</button>
-      </div>
-      <div id="dose-list" class="dose-list"></div>
-    </section>
+      <section class="panel doses-panel">
+        <div class="panel-head">
+          <div>
+            <p class="section-kicker">Care board</p>
+            <h2>Today’s doses</h2>
+          </div>
+          <button type="button" id="reset-btn" class="ghost">Reset demo data</button>
+        </div>
+        <div id="dose-list" class="dose-list"></div>
+      </section>
 
-    <section class="grid">
-      <div class="panel">
-        <h2>Household</h2>
-        <div id="member-list"></div>
-      </div>
-      <div class="panel">
-        <h2>Refill watch</h2>
-        <div id="refill-list"></div>
-      </div>
-    </section>
+      <section class="grid">
+        <div class="panel">
+          <p class="section-kicker">People</p>
+          <h2>Household</h2>
+          <div id="member-list"></div>
+        </div>
+        <div class="panel">
+          <p class="section-kicker">Supplies</p>
+          <h2>Refill watch</h2>
+          <div id="refill-list"></div>
+        </div>
+      </section>
 
-    <section class="panel">
-      <h2>Add a medicine</h2>
-      <form id="add-form" class="add-form">
-        <label>Member
-          <select id="member-id" required></select>
-        </label>
-        <label>Medicine
-          <input id="med-name" required maxlength="40" placeholder="e.g. Calcium tablet" />
-        </label>
-        <label>Dose
-          <input id="med-dose" required maxlength="40" placeholder="e.g. 1 tablet" />
-        </label>
-        <label>Time
-          <input id="med-time" type="time" required value="18:00" />
-        </label>
-        <label class="wide">Instructions
-          <input id="med-notes" maxlength="80" placeholder="After dinner" />
-        </label>
-        <button type="submit">Add to today’s list</button>
-      </form>
-    </section>
+      <section class="panel add-panel">
+        <p class="section-kicker">New entry</p>
+        <h2>Add a medicine</h2>
+        <p class="panel-help">Put a new dose on today’s list for one household member.</p>
+        <form id="add-form" class="add-form">
+          <label>Member
+            <select id="member-id" required></select>
+          </label>
+          <label>Medicine
+            <input id="med-name" required maxlength="40" placeholder="e.g. Calcium tablet" />
+          </label>
+          <label>Dose
+            <input id="med-dose" required maxlength="40" placeholder="e.g. 1 tablet" />
+          </label>
+          <label>Time
+            <input id="med-time" type="time" required value="18:00" />
+          </label>
+          <label class="wide">Instructions
+            <input id="med-notes" maxlength="80" placeholder="After dinner" />
+          </label>
+          <button type="submit">Add to today’s list</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Household reminder board. This demo does not give medical advice, diagnose conditions, or replace a clinician.</p>
+    </footer>
 
     <script src="./static-api.js"></script>
     <script src="./app.js"></script>
